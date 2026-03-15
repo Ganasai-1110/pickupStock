@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台股市值與自由現金流儀表板</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="container">
+        <header>
+            <h1>台股精選指標分析</h1>
+            <p class="subtitle">市值與自由現金流即時總覽 (單位: 億 TWD)</p>
+        </header>
+
+        <main class="dashboard-layout">
+            <!-- 左欄：股票列表 -->
+            <div class="glass-panel list-panel">
+                <div class="table-controls">
+                    <div class="search-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="搜尋股票名稱或代號...">
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="stockTable">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">股票名稱 <span class="sort-icon">↕</span></th>
+                                <th data-sort="ticker">代號 <span class="sort-icon">↕</span></th>
+                                <th data-sort="marketCap">市值 (TWD) <span class="sort-icon">↕</span></th>
+                                <th data-sort="fcf">自由現金流 (TWD) <span class="sort-icon">↕</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- 內容將由 JavaScript 動態生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 右欄：圖表區 -->
+            <div class="glass-panel chart-panel">
+                <div class="chart-header">
+                    <h2 id="chartTitle">請選擇左側股票</h2>
+                    <p class="subtitle" style="font-size: 0.9rem; margin-top: 0.5rem;">過去三年季自由現金流趨勢圖</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="fcfChart"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Data automatically fetched via yfinance. Created with Antigravity.</p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
